@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cute Messages 🎀</title>
+
+<style>
+body {
+    background: linear-gradient(to right, #ffe6f0, #fff0f5);
+    text-align: center;
+    font-family: Arial;
+    margin-top: 100px;
+    overflow: hidden;
+}
+
+/* العنوان */
+h1 {
+    color: #ff66b2;
+    font-size: 35px;
+}
+
+/* الزر */
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    background-color: #ff99cc;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff66b2;
+    transform: scale(1.1);
+}
+
+/* الرسالة */
+#message {
+    margin-top: 30px;
+    font-size: 24px;
+    color: #cc0066;
+    animation: pop 0.5s;
+}
+
+/* انيميشن */
+@keyframes pop {
+    0% {transform: scale(0);}
+    100% {transform: scale(1);}
+}
+
+/* العناصر الطايرة */
+.float {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>اضغطني يا كيوت 🥺🎀</h1>
+
+<button onclick="showMessage()">Click me 💖</button>
+
+<div id="message"></div>
+
+<script>
+let messages = [
+    "you’re so cute 🐰💗",
+    "smile please 🥺✨",
+    "i love you 😭💖",
+    "you are my sunshine 🌸",
+    "hug hug!! 🤗💞",
+    "baby energy 🎀🐻"
+];
+
+let emojis = ["💖","✨","🌸","🐰","🎀","💞"];
+
+function showMessage() {
+    // رسالة عشوائية
+    let random = Math.floor(Math.random() * messages.length);
+    document.getElementById("message").innerText = messages[random];
+
+    // عناصر تطير
+    for (let i = 0; i < 6; i++) {
+        let float = document.createElement("div");
+        float.className = "float";
+        float.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+        float.style.left = Math.random() * 100 + "vw";
+        float.style.fontSize = (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(float);
+
+        setTimeout(() => {
+            float.remove();
+        }, 4000);
+    }
+}
+</script>
+
+</body>
+</html>
